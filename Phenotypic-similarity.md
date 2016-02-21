@@ -15,10 +15,12 @@ A simpler approach would just iterate over all cases in the database, and comput
 Here is some pseudocode for how this might work:
 ```python
 query_patient = Patient(...)
+# get the set of all the patient's phenotypes and their ancestors (the induced HPO subgraph)
 query_phenotypes = query_patient._get_implied_present_phenotypes()
 scored_patients = []
 for match_patient in database:
     match_phenotypes = match_patient._get_implied_present_phenotypes()
+    # the UI score
     score = len(query_phenotypes.intersection(match_phenotypes)) / len(query_phenotypes.union(match_phenotypes))
     scored_patients.append((score, match_patient))
 ```
